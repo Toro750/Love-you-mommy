@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Mommy 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap');
+
+        :root {
+            --dusty-rose: #d6a3a9;
+            --deep-rose: #9c5b65;
+            --gold: #c5a059;
+            --text-dark: #4a3b3c;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body, html {
+            width: 100%; height: 100%;
+            font-family: 'Cormorant Garamond', serif;
+            background: radial-gradient(circle at 50% 50%, #fae6e8 0%, #f2d5d9 50%, #e8c5c9 100%);
+            color: var(--text-dark);
+            overflow: hidden;
+        }
+
+        /* --- Floating Sparkles Background --- */
+        #sparkles-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(255,255,255,0.9);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* --- Screens Setup (Bulletproof for GitHub) --- */
+        .screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+        }
+
+        /* --- STAGE 1: The Heart --- */
+        #screen-heart {
+            opacity: 1; transform: scale(1);
+        }
+        
+        #screen-heart.hide {
+            opacity: 0; transform: scale(1.1); pointer-events: none;
+        }
+
+        .heart-btn {
+            width: 90px; height: 90px;
+            background: transparent; border: none; cursor: pointer;
+            outline: none; animation: gentlePulse 2s infinite alternate;
+        }
+
+        .heart-btn svg {
+            width: 100%; height: 100%; fill: var(--deep-rose);
+            filter: drop-shadow(0 15px 20px rgba(156, 91, 101, 0.4));
+            transition: transform 0.4s ease;
+        }
+
+        .heart-btn:hover svg { transform: scale(1.15); fill: var(--gold); }
+
+        .hint-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem; letter-spacing: 5px; text-transform: uppercase;
+            margin-top: 40px; color: var(--deep-rose); opacity: 0.9;
+            text-shadow: 0 2px 5px rgba(255,255,255,0.5);
+        }
+
+        @keyframes gentlePulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+
+        /* --- STAGE 2: The Message --- */
+        #screen-message {
+            opacity: 0; transform: translateY(30px) scale(0.95); pointer-events: none; z-index: 5;
+        }
+
+        #screen-message.show {
+            opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; z-index: 20;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px; padding: 50px 40px;
+            max-width: 450px; width: 85%; text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .glass-card::before {
+            content: ''; position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 70px; height: 3px; background: var(--gold);
+            border-radius: 0 0 5px 5px;
+        }
+
+        h1 { font-size: 2.4rem; margin-bottom: 20px; color: var(--deep-rose); font-weight: 600; letter-spacing: 1px; }
+        p { font-size: 1.25rem; line-height: 1.8; margin-bottom: 30px; color: var(--text-dark); }
+        
+        .vietnamese-text {
+            font-size: 1.5rem; font-style: italic; color: var(--gold);
+            font-weight: 600; line-height: 1.6; padding: 15px 0;
+            border-top: 1px solid rgba(197, 160, 89, 0.3);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .signature {
+            font-family: 'Montserrat', sans-serif; font-size: 0.75rem;
+            letter-spacing: 4px; text-transform: uppercase; margin-top: 30px;
+            color: var(--deep-rose); opacity: 0.8;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="sparkles-container"></div>
+
+    <div id="screen-heart" class="screen">
+        <button class="heart-btn" onclick="revealMessage()">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </button>
+        <div class="hint-text">Touch to open my heart</div>
+    </div>
+
+    <div id="screen-message" class="screen">
+        <div class="glass-card">
+            <h1>For My Mommy</h1>
+            <p>There is no special occasion today. I just woke up, thought of you, and realized how incredibly lucky I am to have you in my life.</p>
+            
+            <div class="vietnamese-text">
+                "Không có dịp gì đặc biệt cả, anh chỉ muốn nói là anh yêu em vô cùng, Mommy của anh."
+            </div>
+            
+            <div class="signature">Yours, always & forever</div>
+        </div>
+    </div>
+
+    <script>
+        // Create random sparkles
+        const container = document.getElementById('sparkles-container');
+        for (let i = 0; i < 30; i++) {
+            let sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            let size = Math.random() * 4 + 2;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.animationDuration = Math.random() * 6 + 4 + 's';
+            sparkle.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(sparkle);
+        }
+
+        // Foolproof Transition Logic
+        function revealMessage() {
+            document.getElementById('screen-heart').classList.add('hide');
+            document.getElementById('screen-message').classList.add('show');
+        }
+    </script>
+</body>
+</html>
